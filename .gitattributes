@@ -1,0 +1,11 @@
+* text=auto
+
+# Garante que arquivos específicos sempre usem LF (padrão Linux/Unix)
+*.sh text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.kt text eol=lf
+
+# Denota arquivos que são binários e não devem ser mexidos
+*.png binary
+*.jpg binary
