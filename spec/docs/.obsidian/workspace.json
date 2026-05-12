@@ -1,0 +1,225 @@
+{
+  "main": {
+    "id": "fec48446d4e518ba",
+    "type": "split",
+    "children": [
+      {
+        "id": "59d3ba12bb031cb2",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "0ced72f4715570e5",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "diagrams/tasks/23_task_publica_filtro_reputacao.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "23_task_publica_filtro_reputacao"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "b6b2f2b6fe100bc3",
+    "type": "split",
+    "children": [
+      {
+        "id": "7ce07e4fb89a6361",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "cce26462c4d574d5",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "902d6d4bb5d8c895",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "e00d3cf638b59323",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 315.5004348754883
+  },
+  "right": {
+    "id": "f62d7e298c8695a8",
+    "type": "split",
+    "children": [
+      {
+        "id": "6456d85571343e52",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e5a7875c4e4c851d",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "brainstorm/brief.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for brief"
+            }
+          },
+          {
+            "id": "9a55e08ac23ff0a1",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "brainstorm/brief.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from brief"
+            }
+          },
+          {
+            "id": "294f7eae7f19d643",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "e03795a57150ad88",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "2aad1f192e25b585",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "brainstorm/brief.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of brief"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "0ced72f4715570e5",
+  "lastOpenFiles": [
+    "diagrams/tasks/22_reabertura_task_cancelada.md",
+    "diagrams/tasks/21_cancelamento_prazo_expirado_com_arbitro.md",
+    "diagrams/tasks/20_cancelamento_com_arbitro_rejeitado.md",
+    "diagrams/tasks/19_cancelamento_com_arbitro_aprovado.md",
+    "diagrams/tasks/18_cancelamento_sem_arbitro.md",
+    "diagrams/tasks/17_conclusao_tardia_rejeitada.md",
+    "diagrams/tasks/16_prazo_expirado_autocancel.md",
+    "diagrams/tasks/15_prazo_expirado_extensao.md",
+    "diagrams/tasks/13_devolucao_abandono_cancelamento.md",
+    "diagrams/arbitration.md",
+    "diagrams/tasks/12_devolucao_saida_acordada_reabertura.md",
+    "diagrams/tasks/11_substituicao_arbitro_sem_elegiveis.md",
+    "diagrams/tasks/10_substituicao_arbitro.md",
+    "diagrams/tasks/09_conflito_com_arbitro_contra_responsavel.md",
+    "diagrams/tasks/08_conflito_com_arbitro_favor_responsavel.md",
+    "diagrams/tasks/29_cancelamento_discordancia_rejeitado_com_arbitro.md.tmp.75911.1778453431385",
+    "diagrams/tasks/28_cancelamento_discordancia_rejeitado_sem_arbitro.md.tmp.75911.1778453422841",
+    "diagrams/tasks/27_cancelamento_discordancia_aceito.md.tmp.75911.1778453418489",
+    "diagrams/tasks/24_arbitro_multiplos_votacao.md.tmp.75911.1778453416855",
+    "diagrams/tasks/21_cancelamento_prazo_expirado_com_arbitro.md.tmp.75911.1778453415056",
+    "diagrams/tasks/19_cancelamento_com_arbitro_aprovado.md.tmp.75911.1778453412859",
+    "diagrams/tasks/18_cancelamento_sem_arbitro.md.tmp.75911.1778453411128",
+    "diagrams/tasks/16_prazo_expirado_autocancel.md.tmp.75911.1778453409281",
+    "diagrams/tasks/15_prazo_expirado_extensao.md.tmp.75911.1778453407429",
+    "diagrams/tasks/14_devolucao_timeout_autocancel.md.tmp.75911.1778453406095",
+    "diagrams/tasks/07_conflito_sem_arbitro_contra_responsavel.md",
+    "diagrams/tasks/06_conflito_sem_arbitro_favor_responsavel.md",
+    "diagrams/tasks/05_auto_validacao.md",
+    "diagrams/tasks/04_prazo_aceite_expira_task_publica.md",
+    "diagrams/tasks/03_prazo_aceite_expira_task_direta.md",
+    "diagrams/tasks/01_task_direta_fluxo_feliz.md",
+    "diagrams/tasks/29_cancelamento_discordancia_rejeitado_com_arbitro.md",
+    "diagrams/tasks/28_cancelamento_discordancia_rejeitado_sem_arbitro.md",
+    "diagrams/tasks/27_cancelamento_discordancia_aceito.md",
+    "diagrams/tasks/02_task_publica_fluxo_feliz.md",
+    "diagrams/tasks/26_task_recompensa_texto_livre.md"
+  ]
+}

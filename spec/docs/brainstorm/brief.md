@@ -106,10 +106,26 @@ _(Evolução futura: enviar a task para múltiplos usuários simultaneamente —
 
 _(Evolução futura: punição monetária para árbitro que não cumprir o prazo + comissão para árbitros — para ser justo, os dois andam juntos)_
 
-**Reputação do criador:**
-- Ao visualizar uma task antes de aceitar, o responsável pode ver estatísticas públicas do criador e do árbitro
-  - Exemplo: número de tasks canceladas sem árbitro, taxa de conclusão, histórico de conflitos
-- Isso cria um mecanismo natural de responsabilidade: criadores que cancelam abusivamente serão evitados pelos responsáveis — sem precisar de regras técnicas de punição
+**Reputação:**
+- Cada usuário possui estatísticas públicas visíveis por outros membros do Espaço
+- **Reputação do responsável:** porcentagem de tasks concluídas como responsável — índice principal por enquanto
+  _(Evolução futura: múltiplos índices, como % de conflitos gerados)_
+- **Reputação do criador:** estatísticas como número de tasks canceladas sem árbitro, taxa de conclusão, histórico de conflitos — visíveis pelo responsável ao visualizar a task antes de aceitar; cria responsabilidade natural sem regras técnicas de punição
+- **Tasks diretas:** o criador pode consultar a reputação do responsável no momento de escolher para quem enviar a task
+- **Tasks públicas:** ao criar, o criador pode definir um **filtro mínimo de reputação** (% de conclusão) — apenas usuários que atendam ao critério podem pegar a task; se nenhum filtro for definido, qualquer membro pode pegar
+
+**Devolução e Abandono pelo Responsável:**
+- Após aceitar uma task, o responsável pode devolvê-la a qualquer momento, sem autorização do criador ou árbitro
+- Ao devolver, criador e responsável são notificados; a task entra no estado **Devolvida**
+- O criador classifica a devolução:
+  - **Saída acordada:** sem impacto na reputação do responsável
+  - **Abandono:** impacta negativamente a reputação do responsável
+- O criador decide o destino da task:
+  - **Reabrir para novo responsável:** task volta ao estado *Aguardando Aceite*; criador redefine o prazo de aceite; HausyCoins continuam reservadas
+  - **Cancelar:** task cancelada; HausyCoins reservadas devolvidas ao criador (ou ao RewardBank, se a origem foi ele)
+- **Timeout da decisão do criador:** se o criador não responder em 48h, a devolução é classificada automaticamente como **saída acordada** (sem impacto na reputação do responsável) e a task é **auto-cancelada** — HausyCoins devolvidas ao criador
+- **Reabertura de task cancelada:** o criador pode reabrir uma task cancelada a qualquer momento — a task volta ao estado *Aguardando Aceite*; o criador é obrigado a redefinir o **prazo de aceite** e o **deadline de conclusão**; o criador decide se re-reserva as HausyCoins ao reabrir
+- A devolução não aciona o árbitro — não é um conflito de conclusão
 
 **Sistema de Árbitro:**
 - O árbitro é definido pelo criador **no momento da criação** da task (opcional)
@@ -143,37 +159,30 @@ _(Evolução futura: punição monetária para árbitro que não cumprir o prazo
   - Prioridade (ex: baixa, média, alta, urgente)
   - Responsável (exatamente 1 por task)
   - Recompensa (opcional): HausyCoins ou texto livre (ex: "Abraço", "Pizza em família") — apenas recompensas em HausyCoins movimentam a economia interna
-  - Sub-tarefas (cada uma é um contrato independente com seu próprio responsável, árbitro e recompensa)
-  - **Regra de recompensa e responsável:** task sem sub-tarefas tem responsável e recompensa própria (opcional); task com sub-tarefas funciona como **agrupador organizacional** — não possui responsável nem recompensa diretamente, tudo fica nas sub-tarefas
-  - **Apenas o Responsável da task pai** pode criar sub-tasks — o Criador não tem essa permissão (se quiser subdividir, cria tasks diretas separadas)
-  - Ao criar uma sub-task, o Responsável torna-se o **Criador** dela e todas as regras de criador se aplicam
-  - Sub-tasks devem ter **deadline menor que o deadline da task pai** (validação obrigatória)
-  - Ao concluir uma sub-tarefa, o responsável recebe sua recompensa **imediatamente**, independente do status das demais sub-tarefas
-  - A task pai **não pode ser cancelada enquanto houver sub-tasks ativas** (em qualquer estado exceto Concluída ou Cancelada) — o criador precisa resolver ou cancelar cada sub-task individualmente antes
-  - Visibilidade do Criador original sobre sub-tasks: o Criador da task pai **não tem controle** sobre as sub-tasks criadas pelo Responsável — essas são contratos entre o Responsável (como Criador) e o novo Responsável
 - Visualizações disponíveis:
   - **Kanban** — colunas e estados mapeados:
     | Coluna | Estados |
     |--------|---------|
     | A Fazer | Aguardando Aceite |
     | Em Andamento | Em Andamento, Prazo Expirado, Aguardando Validação |
-    | Atenção | Em Conflito, Em Arbitragem |
+    | Atenção | Em Conflito, Em Arbitragem, Devolvida |
     | Concluída | Concluída |
     | Cancelada | Cancelada |
   - **Calendário** (por prazo)
 
 **Ciclo de vida — Estados possíveis:**
 
-| Estado | Descrição |
-|--------|-----------|
-| **Aguardando Aceite** | Task criada, aguardando o responsável aceitar |
-| **Em Andamento** | Aceita, em progresso |
-| **Prazo Expirado** | Deadline passou sem conclusão — criador deve cancelar ou estender |
+| Estado                   | Descrição                                                                                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Aguardando Aceite**    | Task criada, aguardando o responsável aceitar                                                                                                     |
+| **Em Andamento**         | Aceita, em progresso                                                                                                                              |
+| **Prazo Expirado**       | Deadline passou sem conclusão — criador deve cancelar ou estender                                                                                 |
 | **Aguardando Validação** | Responsável marcou como concluída, aguardando confirmação do criador — auto-valida após prazo configurável pelo Owner (default: 48h) sem resposta |
-| **Em Conflito** | Criador discordou da conclusão |
-| **Em Arbitragem** | Árbitro está analisando o conflito |
-| **Concluída** | Validada como concluída — estado final |
-| **Cancelada** | Cancelada em qualquer etapa — estado final |
+| **Em Conflito**          | Criador discordou da conclusão                                                                                                                    |
+| **Em Arbitragem**        | Árbitro está analisando o conflito                                                                                                                |
+| **Devolvida**            | Responsável devolveu a task — criador decide reabrir (novo prazo de aceite) ou cancelar; auto-cancela em 48h sem resposta                         |
+| **Concluída**            | Validada como concluída — estado final                                                                                                            |
+| **Cancelada**            | Cancelada em qualquer etapa — criador pode reabrir                                                                                                |
 
 **Ciclo de vida — Diagrama:**
 
@@ -185,6 +194,7 @@ stateDiagram-v2
     state "Aguardando Validação" as AguardandoValidacao
     state "Em Conflito" as EmConflito
     state "Em Arbitragem" as EmArbitragem
+    state "Devolvida" as Devolvida
     state "Concluída" as Concluida
     state "Cancelada" as Cancelada
 
@@ -195,19 +205,35 @@ stateDiagram-v2
 
     EmAndamento --> AguardandoValidacao : responsável marca como concluída
     EmAndamento --> PrazoExpirado : deadline expira sem conclusão
-    EmAndamento --> Cancelada : criador cancela\n(sem árbitro: livre / com árbitro: requer autorização)
+    EmAndamento --> Devolvida : responsável devolve
+    EmAndamento --> Cancelada : criador cancela (árbitro requer autorização)
+
+    Devolvida --> AguardandoAceite : criador reabre — novo prazo de aceite
+    Devolvida --> Cancelada : criador cancela ou 48h sem resposta
+
+    Cancelada --> AguardandoAceite : criador reabre
+
+    note right of Cancelada
+        quasi-terminal: pode ser
+        reaberta pelo criador
+    end note
 
     PrazoExpirado --> EmAndamento : criador estende prazo
-    PrazoExpirado --> Cancelada : criador cancela ou auto-cancel após 48h sem resposta
-    note right of PrazoExpirado : conclusão tardia rejeitada\nautomaticamente se prazo\nnão foi estendido
+    PrazoExpirado --> Cancelada : criador cancela ou auto-cancel (48h)
+
+    note right of PrazoExpirado
+        conclusão tardia rejeitada
+        automaticamente se prazo
+        não foi estendido
+    end note
 
     AguardandoValidacao --> Concluida : criador valida
     AguardandoValidacao --> Concluida : auto-valida após 48h sem resposta
     AguardandoValidacao --> EmConflito : criador discorda
 
     EmConflito --> EmArbitragem : há árbitro definido
-    EmConflito --> Concluida : criador decide a favor (sem árbitro)
-    EmConflito --> EmAndamento : criador decide contra (sem árbitro)
+    EmConflito --> Concluida : sem árbitro — criador decide a favor
+    EmConflito --> EmAndamento : sem árbitro — criador decide contra
 
     EmArbitragem --> Concluida : árbitro decide a favor do responsável
     EmArbitragem --> EmAndamento : árbitro decide contra o responsável
@@ -364,6 +390,8 @@ _(Evolução futura: ranking, conquistas, extrato de movimentações)_
   - Criador notificado quando responsável marca task como concluída (aguardando validação)
   - Criador notificado quando prazo de validação está se aproximando
   - Criador notificado quando task é auto-validada por timeout
+  - Criador notificado quando responsável devolve a task
+  - Responsável notificado quando criador classifica a devolução (saída acordada ou abandono) e decide o destino (reabrir ou cancelar)
 - _(Timing exato dos lembretes a definir)_
 
 ---
